@@ -7,11 +7,11 @@ import deepfakeImage from "../assets/images/deepfake.png";
 import neokarmaImage from "../assets/images/neokarma.png";
 import nepalstayhubImage from "../assets/images/nepalstayhub.png";
 import signnepalImage from "../assets/images/signnepal.png";
-import saasImage from "../assets/images/saas.png";
+import skillmatchImage from "../assets/images/skillmatch.png";
 
 const projectData = [
   {
-    title: "Deepfake Detection System",
+    title: "Deepfake Detection System (Research Project)",
     image: deepfakeImage,
     description:
       "A trustworthy AI system for detecting deepfake videos in social media feeds, with a focus on transparency and responsible AI.",
@@ -25,6 +25,21 @@ const projectData = [
     ],
     liveLink: "#",
     githubLink: "#",
+  },
+  {
+    title: "SkillMatch",
+    image: skillmatchImage,
+    description:
+      "An AI-powered career platform that helps students and career professionals discover relevant jobs, improve their resumes and identify skill gaps.",
+    tools:
+      "React, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, Figma, FigJam, Trello, GitHub, OpenRouter API",
+    features: [
+      "Built a full-stack platform with AI-powered resume analysis, career assistance, and personalized job recommendations.",
+      "Followed a complete User-Centered Design process, including surveys, interviews, personas, affinity & empathy mapping, and usability testing.",
+      "Designed low and high-fidelity prototypes in Figma and managed development using Agile Scrum across seven sprints with Trello.",
+    ],
+    liveLink: "#",
+    githubLink: "https://github.com/dipika-maharjan/SkillMatch.git",
   },
   {
     title: "NepalStayHub",
@@ -41,6 +56,21 @@ const projectData = [
       "Designed responsive user interfaces with interactive maps",
     ],
     githubLink: "https://github.com/dipika-maharjan/NepalStay-Hub.git",
+  },
+  {
+    title: "AskAI (AI Chat Assistant)",
+    image: askaiImage,
+    description:
+      "A conversational AI assistant built with modern language model APIs for chat-based responses.",
+    tools: "React, JavaScript, Node.js, Express.js, OpenAI API, Tailwind CSS",
+    features: [
+      "Integrated AI language model APIs for conversational responses",
+      "Designed a responsive chat-based interface",
+      "Implemented user interaction flows similar to modern AI assistants",
+      "Explored practical applications of generative AI technology",
+    ],
+    liveLink: "https://ask-ai-mauve.vercel.app/",
+    githubLink: "https://github.com/dipika-maharjan/AskAI.git",
   },
   {
     title: "NeoKarma Carbon Awareness Platform",
@@ -71,37 +101,7 @@ const projectData = [
     ],
     githubLink: "https://github.com/arunaguragain/Ctrl-freaks-.git",
   },
-  {
-    title: "SaaS Blog Generator",
-    image: saasImage,
-    description:
-      "An AI-powered SaaS app that generates SEO-friendly blog content from user keywords with authentication and monetization features.",
-    tools:
-      "Next.js, TypeScript, Firebase Authentication, Firestore, OpenAI API, Stripe, Tailwind CSS",
-    features: [
-      "Integrated AI-powered content generation",
-      "Implemented user authentication and database management",
-      "Added subscription-based payment workflow using Stripe",
-      "Built responsive user interfaces using modern frontend practices",
-    ],
-    liveLink: "#",
-    githubLink: "https://github.com/dipika-maharjan/saas-blog-generator.git",
-  },
-  {
-    title: "AskAI (AI Chat Assistant)",
-    image: askaiImage,
-    description:
-      "A conversational AI assistant built with modern language model APIs for chat-based responses.",
-    tools: "React / Next.js, JavaScript / TypeScript, OpenAI API, Tailwind CSS",
-    features: [
-      "Integrated AI language model APIs for conversational responses",
-      "Designed a responsive chat-based interface",
-      "Implemented user interaction flows similar to modern AI assistants",
-      "Explored practical applications of generative AI technology",
-    ],
-    liveLink: "https://ask-ai-mauve.vercel.app/",
-    githubLink: "https://github.com/dipika-maharjan/AskAI.git",
-  },
+  
 ];
 
 export default function Projects() {
