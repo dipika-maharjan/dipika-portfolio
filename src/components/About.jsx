@@ -2,7 +2,7 @@ import "../styles/About.css";
 import AnimatedSection from "./AnimatedSection";
 import { FaGraduationCap } from "react-icons/fa";
 import { MdSchool } from "react-icons/md";
-import aboutImage from "../assets/images/about.png";
+import aboutImage from "../assets/images/about.PNG";
 
 export default function About() {
   return (
