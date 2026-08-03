@@ -45,7 +45,8 @@
   justify-content: space-between;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   min-height: 100%;
-  will-change: transform;
+  will-change: auto;
+  contain: layout paint;
 }
 
 .project-box:hover {

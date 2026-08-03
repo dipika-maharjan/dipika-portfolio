@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import "../styles/Projects.css";
-import { motion } from "framer-motion"; // 👈 Import Framer
+import { motion } from "framer-motion";
 import { FaEye, FaGithub } from "react-icons/fa";
 import askaiImage from "../assets/images/askai.png";
 import deepfakeImage from "../assets/images/deepfake.png";
@@ -8,136 +9,170 @@ import nepalstayhubImage from "../assets/images/nepalstayhub.png";
 import signnepalImage from "../assets/images/signnepal.png";
 import saasImage from "../assets/images/saas.png";
 
+const projectData = [
+  {
+    title: "Deepfake Detection System",
+    image: deepfakeImage,
+    description:
+      "A trustworthy AI system for detecting deepfake videos in social media feeds, with a focus on transparency and responsible AI.",
+    tools:
+      "Python, PyTorch, Deep Learning, Computer Vision, FaceForensics++ Dataset",
+    features: [
+      "Developed a deep learning-based deepfake detection model",
+      "Performed dataset preparation and model evaluation using classification metrics",
+      "Explored explainable AI techniques to improve model transparency",
+      "Conducted literature review on trustworthy AI and deepfake detection approaches",
+    ],
+    liveLink: "#",
+    githubLink: "#",
+  },
+  {
+    title: "NepalStayHub",
+    image: nepalstayhubImage,
+    description:
+      "A secure homestay booking platform to connect travelers with verified hosts across Nepal, improving trust through authentication and host verification.",
+    tools:
+      "Next.js, TypeScript, React, Node.js, Express.js, MongoDB, Tailwind CSS",
+    features: [
+      "Developed a full-stack booking platform with separate user roles",
+      "Implemented authentication and authorization mechanisms",
+      "Integrated payment functionality with eSewa",
+      "Added host verification workflows to improve platform trust",
+      "Designed responsive user interfaces with interactive maps",
+    ],
+    githubLink: "https://github.com/dipika-maharjan/NepalStay-Hub.git",
+  },
+  {
+    title: "NeoKarma Carbon Awareness Platform",
+    image: neokarmaImage,
+    description:
+      "An AI-assisted sustainability platform built during NeoKarma Hackathon 2026 to raise carbon awareness among students.",
+    tools: "Next.js, Node.js, MongoDB, AI Integration",
+    features: [
+      "Developed an interactive platform focused on sustainability education",
+      "Applied AI concepts to improve user engagement and awareness",
+      "Collaborated in a multidisciplinary team during a hackathon environment",
+      "Contributed to product ideation, UX planning, development, and presentation",
+    ],
+    liveLink: "https://neo-karma.vercel.app/",
+    githubLink: "https://github.com/dipika-maharjan/NeoKarma.git",
+  },
+  {
+    title: "SignNepal",
+    image: signnepalImage,
+    description:
+      "A Nepali sign language interpreter that uses computer vision to support communication for the deaf community.",
+    tools: "Python, OpenCV, Computer Vision, Machine Learning",
+    features: [
+      "Developed a computer vision-based sign recognition system",
+      "Focused on improving accessibility through technology",
+      "Worked collaboratively on model development and solution design",
+      "Designed a technology solution addressing communication barriers",
+    ],
+    githubLink: "https://github.com/arunaguragain/Ctrl-freaks-.git",
+  },
+  {
+    title: "SaaS Blog Generator",
+    image: saasImage,
+    description:
+      "An AI-powered SaaS app that generates SEO-friendly blog content from user keywords with authentication and monetization features.",
+    tools:
+      "Next.js, TypeScript, Firebase Authentication, Firestore, OpenAI API, Stripe, Tailwind CSS",
+    features: [
+      "Integrated AI-powered content generation",
+      "Implemented user authentication and database management",
+      "Added subscription-based payment workflow using Stripe",
+      "Built responsive user interfaces using modern frontend practices",
+    ],
+    liveLink: "#",
+    githubLink: "https://github.com/dipika-maharjan/saas-blog-generator.git",
+  },
+  {
+    title: "AskAI (AI Chat Assistant)",
+    image: askaiImage,
+    description:
+      "A conversational AI assistant built with modern language model APIs for chat-based responses.",
+    tools: "React / Next.js, JavaScript / TypeScript, OpenAI API, Tailwind CSS",
+    features: [
+      "Integrated AI language model APIs for conversational responses",
+      "Designed a responsive chat-based interface",
+      "Implemented user interaction flows similar to modern AI assistants",
+      "Explored practical applications of generative AI technology",
+    ],
+    liveLink: "https://ask-ai-mauve.vercel.app/",
+    githubLink: "https://github.com/dipika-maharjan/AskAI.git",
+  },
+];
+
 export default function Projects() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+    const updateMatch = () => setIsMobile(mediaQuery.matches);
+
+    updateMatch();
+    mediaQuery.addEventListener("change", updateMatch);
+
+    return () => mediaQuery.removeEventListener("change", updateMatch);
+  }, []);
+
+  const SectionWrapper = isMobile ? "section" : motion.section;
+  const ContentWrapper = isMobile ? "div" : motion.div;
+  const CardWrapper = isMobile ? "div" : motion.div;
+
   return (
-    <motion.section
+    <SectionWrapper
       id="projects"
       className="projects-container"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, delay: 0.2 }}
+      {...(!isMobile
+        ? {
+            initial: { opacity: 0, y: 30 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true },
+            transition: { duration: 0.7, delay: 0.2 },
+          }
+        : {})}
     >
-      <motion.div
+      <ContentWrapper
         className="projects-content"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.3 }}
+        {...(!isMobile
+          ? {
+              initial: { opacity: 0 },
+              whileInView: { opacity: 1 },
+              viewport: { once: true },
+              transition: { duration: 0.5, delay: 0.3 },
+            }
+          : {})}
       >
         <h3>Featured Projects</h3>
         <br />
 
         <div className="project-card">
-          {[
-            {
-              title: "Deepfake Detection System",
-              image: deepfakeImage,
-              description:
-                "A trustworthy AI system for detecting deepfake videos in social media feeds, with a focus on transparency and responsible AI.",
-              tools:
-                "Python, PyTorch, Deep Learning, Computer Vision, FaceForensics++ Dataset",
-              features: [
-                "Developed a deep learning-based deepfake detection model",
-                "Performed dataset preparation and model evaluation using classification metrics",
-                "Explored explainable AI techniques to improve model transparency",
-                "Conducted literature review on trustworthy AI and deepfake detection approaches",
-              ],
-              liveLink: "#",
-              githubLink: "#",
-            },
-            {
-              title: "NepalStayHub",
-              image: nepalstayhubImage,
-              description:
-                "A secure homestay booking platform to connect travelers with verified hosts across Nepal, improving trust through authentication and host verification.",
-              tools:
-                "Next.js, TypeScript, React, Node.js, Express.js, MongoDB, Tailwind CSS",
-              features: [
-                "Developed a full-stack booking platform with separate user roles",
-                "Implemented authentication and authorization mechanisms",
-                "Integrated payment functionality with eSewa",
-                "Added host verification workflows to improve platform trust",
-                "Designed responsive user interfaces with interactive maps",
-              ],
-              githubLink:
-                "https://github.com/dipika-maharjan/NepalStay-Hub.git",
-            },
-            {
-              title: "NeoKarma Carbon Awareness Platform",
-              image: neokarmaImage,
-              description:
-                "An AI-assisted sustainability platform built during NeoKarma Hackathon 2026 to raise carbon awareness among students.",
-              tools: "Next.js, Node.js, MongoDB, AI Integration",
-              features: [
-                "Developed an interactive platform focused on sustainability education",
-                "Applied AI concepts to improve user engagement and awareness",
-                "Collaborated in a multidisciplinary team during a hackathon environment",
-                "Contributed to product ideation, UX planning, development, and presentation",
-              ],
-              liveLink: "https://neo-karma.vercel.app/",
-              githubLink: "https://github.com/dipika-maharjan/NeoKarma.git",
-            },
-            {
-              title: "SignNepal",
-              image: signnepalImage,
-              description:
-                "A Nepali sign language interpreter that uses computer vision to support communication for the deaf community.",
-              tools: "Python, OpenCV, Computer Vision, Machine Learning",
-              features: [
-                "Developed a computer vision-based sign recognition system",
-                "Focused on improving accessibility through technology",
-                "Worked collaboratively on model development and solution design",
-                "Designed a technology solution addressing communication barriers",
-              ],
-              githubLink: "https://github.com/arunaguragain/Ctrl-freaks-.git",
-            },
-            {
-              title: "SaaS Blog Generator",
-              image: saasImage,
-              description:
-                "An AI-powered SaaS app that generates SEO-friendly blog content from user keywords with authentication and monetization features.",
-              tools:
-                "Next.js, TypeScript, Firebase Authentication, Firestore, OpenAI API, Stripe, Tailwind CSS",
-              features: [
-                "Integrated AI-powered content generation",
-                "Implemented user authentication and database management",
-                "Added subscription-based payment workflow using Stripe",
-                "Built responsive user interfaces using modern frontend practices",
-              ],
-              liveLink: "#",
-              githubLink:
-                "https://github.com/dipika-maharjan/saas-blog-generator.git",
-            },
-            {
-              title: "AskAI (AI Chat Assistant)",
-              image: askaiImage,
-              description:
-                "A conversational AI assistant built with modern language model APIs for chat-based responses.",
-              tools:
-                "React / Next.js, JavaScript / TypeScript, OpenAI API, Tailwind CSS",
-              features: [
-                "Integrated AI language model APIs for conversational responses",
-                "Designed a responsive chat-based interface",
-                "Implemented user interaction flows similar to modern AI assistants",
-                "Explored practical applications of generative AI technology",
-              ],
-              liveLink: "https://ask-ai-mauve.vercel.app/",
-              githubLink: "https://github.com/dipika-maharjan/AskAI.git",
-            },
-          ].map((project, index) => (
-            <motion.div
+          {projectData.map((project, index) => (
+            <CardWrapper
               className="project-box"
               key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              whileHover={{ y: -6 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              {...(!isMobile
+                ? {
+                    initial: { opacity: 0, scale: 0.9 },
+                    whileInView: { opacity: 1, scale: 1 },
+                    whileHover: { y: -6 },
+                    viewport: { once: true },
+                    transition: { duration: 0.5, delay: index * 0.1 },
+                  }
+                : {})}
             >
               <div className="project-details">
                 <h4>{project.title}</h4>
-                <img src={project.image} alt={project.title} />
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
                 <p>{project.description}</p>
                 <br />
                 <p>
@@ -169,10 +204,10 @@ export default function Projects() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </CardWrapper>
           ))}
         </div>
-      </motion.div>
-    </motion.section>
+      </ContentWrapper>
+    </SectionWrapper>
   );
 }
