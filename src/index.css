@@ -1,72 +1,141 @@
-body {
-  font-family: 'Poppins', sans-serif;
-}
-
-/* :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+:root {
+  color: var(--text-primary);
+  background: var(--warm-white);
+  font-family: var(--sans);
+  line-height: 1.7;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --blush: #f2d1d9;
+  --blush-light: #fdf0f3;
+  --lavender: #e8d5f5;
+  --lavender-deep: #c9a0dc;
+  --plum: #7a2d6b;
+  --plum-dark: #4a1942;
+  --cream: #fef9f4;
+  --warm-white: #fffaf7;
+  --rose: #d4788c;
+  --rose-gold: #b76e79;
+  --text-primary: #2d1b33;
+  --text-secondary: #6b5270;
+  --text-muted: #9d8ba3;
+  --accent-glow: rgba(201, 160, 220, 0.3);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "DM Sans", -apple-system, sans-serif;
+  --display: "Playfair Display", Georgia, serif;
+  --surface: #fffaf7;
+  --surface-strong: #fdf0f3;
+  --border: rgba(122, 45, 107, 0.14);
+  --shadow: 0 18px 45px rgba(77, 46, 73, 0.11);
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+* {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, var(--accent-glow), transparent 30%),
+    linear-gradient(135deg, var(--blush-light) 0%, var(--warm-white) 42%, var(--cream) 100%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+body::before {
+  background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(255, 255, 255, 0.15), transparent 16%);
+}
+
+body::after {
+  background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(255, 255, 255, 0.1), transparent 22%);
+}
+
+body.cursor-bubble-active::before,
+body.cursor-bubble-active::after {
+  opacity: 1;
+}
+
+@keyframes bubbleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+button,
+input,
+textarea,
+select {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+button:hover,
+input:hover,
+textarea:hover,
+select:hover {
+  transform: translateY(-1.5px);
+}
+
+#root {
+  width: 100%;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-} */
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  min-width: 0;
+}
+
+section {
+  position: relative;
+  width: 100%;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--plum-dark);
+}

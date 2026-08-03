@@ -1,0 +1,165 @@
+.certifications-section {
+  width: 100%;
+  /* increase top padding so section doesn't appear crowded */
+  padding: 5.5rem 1rem 4rem;
+  background: rgba(255, 250, 248, 0.93);
+}
+
+.certifications-inner {
+  width: min(1160px, calc(100% - 2rem));
+  margin: 0 auto;
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 0.6rem;
+}
+
+.certifications-heading h3 {
+  font-family: var(--display);
+  font-size: 1.95rem;
+  color: var(--plum-dark);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.certifications-grid {
+  display: grid;
+  /* keep two cards per row by default */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.certification-card {
+  background: #ffffff;
+  border: 1px solid rgba(122, 45, 107, 0.08);
+  border-radius: 22px;
+  padding: 1.8rem;
+  box-shadow: 0 18px 34px rgba(77, 46, 73, 0.05);
+  display: grid;
+  gap: 1.1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.certification-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(77, 46, 73, 0.08);
+}
+
+.certification-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.certification-card h4 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: var(--plum-dark);
+}
+
+.certification-skills {
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.certification-icon-button {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(122, 45, 107, 0.14);
+  color: var(--plum-dark);
+  box-shadow: 0 14px 30px rgba(122, 45, 107, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.certification-icon-button:hover {
+  transform: translateY(-2px);
+  background: rgba(238, 220, 238, 0.95);
+  box-shadow: 0 18px 34px rgba(122, 45, 107, 0.12);
+}
+
+.certification-footer {
+  margin-top: 0.6rem;
+}
+
+.certification-credential {
+  margin: 0;
+  color: var(--plum-dark);
+  line-height: 1.65;
+}
+
+.certification-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  color: var(--plum-dark);
+  font-weight: 700;
+  text-decoration: none;
+  background: transparent;
+}
+
+.certification-link-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.certification-link:hover {
+  color: var(--plum-dark);
+  text-decoration: underline;
+}
+
+/* ensure the circular icon button has spacing from the credential text */
+.certification-footer .certification-icon-button {
+  margin-top: 0.6rem;
+}
+
+/* Keep two cards per row across screen sizes as requested */
+
+@media (max-width: 1060px) {
+  .certifications-inner {
+    width: calc(100% - 2rem);
+  }
+
+  .certifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 840px) {
+  .certification-card {
+    padding: 1.5rem;
+  }
+
+  .certification-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certifications-section {
+    padding: 4rem 0.8rem 3rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .certification-card {
+    padding: 1.25rem;
+  }
+
+  .certification-card-top {
+    gap: 0.75rem;
+  }
+}

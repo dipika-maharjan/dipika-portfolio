@@ -7,7 +7,7 @@ export default function Footer() {
         <p>
           Designed & Developed by Dipika Maharjan
           <br />
-          © 2025. All rights reserved.
+          © 2026. All rights reserved.
         </p>
       </div>
 

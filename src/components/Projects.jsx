@@ -1,115 +1,178 @@
-import '../styles/Projects.css';
-import { motion } from 'framer-motion'; // 👈 Import Framer
-import weatherImage from '../assets/images/weather.png';
-import interiorImage from '../assets/images/interior.png';
-import codepenImage from '../assets/images/code-pen.JPG';
-import amazonImage from '../assets/images/amazon.png';
-import mentalhealthImage from '../assets/images/mentalhealth.png';
-import bmiImage from '../assets/images/bmi.png';
+import "../styles/Projects.css";
+import { motion } from "framer-motion"; // 👈 Import Framer
+import { FaEye, FaGithub } from "react-icons/fa";
+import askaiImage from "../assets/images/askai.png";
+import deepfakeImage from "../assets/images/deepfake.png";
+import neokarmaImage from "../assets/images/neokarma.png";
+import nepalstayhubImage from "../assets/images/nepalstayhub.png";
+import signnepalImage from "../assets/images/signnepal.png";
+import saasImage from "../assets/images/saas.png";
 
 export default function Projects() {
-    return (
-        <motion.section
-            id="projects"
-            className="projects-container"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-        >
-            <motion.div
-                className="projects-content"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-            >
-                <h3>
-                    <i className="fa-solid fa-file-code"></i>Projects I've Built
-                </h3>
-                <p>Here’s a glimpse into what I’ve been building — from fun mini tools to frontend projects and user-first designs.</p>
-                <br />
+  return (
+    <motion.section
+      id="projects"
+      className="projects-container"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7, delay: 0.2 }}
+    >
+      <motion.div
+        className="projects-content"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+      >
+        <h3>Featured Projects</h3>
+        <br />
 
-                <div className="project-card">
-                    {[ 
-                        {
-                            title: "Weather App",
-                            image: weatherImage,
-                            description: "A responsive weather dashboard built using React. Fetches real-time weather data via OpenWeather API.",
-                            tools: "React, API",
-                            link: "https://github.com/dipika-maharjan/Weather-App",
-                            button: "View Project"
-                        },
-                        {
-                            title: "Interior Design Inspiration",
-                            image: interiorImage,
-                            description: "A concept app where users can explore rustic living room designs for home inspiration.",
-                            tools: "PostgreSQL, Express, React, Node.js",
-                            link: "https://github.com/dipika-maharjan/web-frontend",
-                            extraLink: "https://github.com/dipika-maharjan/web-backend",
-                            button: "Frontend Repo",
-                            extraButton: "Backend Repo"
-                        },
-                        {
-                            title: "Code-Pen",
-                            image: codepenImage,
-                            description: "A minimal live code editor built with React, allowing users to write and preview HTML, CSS, and JavaScript.",
-                            tools: "React, Vite, CodeMirror",
-                            link: "https://github.com/dipika-maharjan/code-pen",
-                            button: "View Project"
-                        },
-                        {
-                            title: "Amazon Clone (HTML/CSS)",
-                            image: amazonImage,
-                            description: "A fully responsive clone of the Amazon homepage layout, built with pure HTML and CSS.",
-                            tools: "HTML, CSS",
-                            link: "https://github.com/dipika-maharjan/Amazon-Clone-Project",
-                            button: "View Project"
-                        },
-                        {
-                            title: "Mental Health App (UI/UX)",
-                            image: mentalhealthImage,
-                            description: "A mobile app prototype designed to promote mindful self-care called YouMatter.",
-                            tools: "Figma, UX Research, Prototyping",
-                            link: "https://www.figma.com/proto/1rhWS3uH0wiizhpqjYwILs/Mental-Health-App?node-id=46-12&starting-point-node-id=46%3A12",
-                            button: "View Project"
-                        },
-                        {
-                            title: "BMI Calculator App",
-                            image: bmiImage,
-                            description: "Currently building a BMI and health plan generator using React for frontend and Flask for backend.",
-                            tools: "React, Python Flask, Axios",
-                            link: "https://github.com/iamsabinakhanal/Smart-BMI-calculator",
-                            button: "In Progress"
-                        }
-                    ].map((project, index) => (
-                        <motion.div
-                            className="project-box"
-                            key={index}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                        >
-                            <div className="project-details">
-                                <h4>{project.title}</h4>
-                                <img src={project.image} alt={project.title} />
-                                <p>{project.description}</p>
-                                <br />
-                                <p><strong>Tools Used:</strong> {project.tools}</p>
-                                <a href={project.link} target="_blank" rel="noopener noreferrer">
-                                    <button>{project.button}</button>
-                                </a>
-                                {project.extraLink && (
-                                    <a href={project.extraLink} target="_blank" rel="noopener noreferrer" style={{ marginLeft: '1rem' }}>
-                                        <button>{project.extraButton}</button>
-                                    </a>
-                                )}
-                            </div>
-                        </motion.div>
-                    ))}
+        <div className="project-card">
+          {[
+            {
+              title: "Deepfake Detection System",
+              image: deepfakeImage,
+              description:
+                "A trustworthy AI system for detecting deepfake videos in social media feeds, with a focus on transparency and responsible AI.",
+              tools:
+                "Python, PyTorch, Deep Learning, Computer Vision, FaceForensics++ Dataset",
+              features: [
+                "Developed a deep learning-based deepfake detection model",
+                "Performed dataset preparation and model evaluation using classification metrics",
+                "Explored explainable AI techniques to improve model transparency",
+                "Conducted literature review on trustworthy AI and deepfake detection approaches",
+              ],
+              liveLink: "#",
+              githubLink: "#",
+            },
+            {
+              title: "NepalStayHub",
+              image: nepalstayhubImage,
+              description:
+                "A secure homestay booking platform to connect travelers with verified hosts across Nepal, improving trust through authentication and host verification.",
+              tools:
+                "Next.js, TypeScript, React, Node.js, Express.js, MongoDB, Tailwind CSS",
+              features: [
+                "Developed a full-stack booking platform with separate user roles",
+                "Implemented authentication and authorization mechanisms",
+                "Integrated payment functionality with eSewa",
+                "Added host verification workflows to improve platform trust",
+                "Designed responsive user interfaces with interactive maps",
+              ],
+              githubLink:
+                "https://github.com/dipika-maharjan/NepalStay-Hub.git",
+            },
+            {
+              title: "NeoKarma Carbon Awareness Platform",
+              image: neokarmaImage,
+              description:
+                "An AI-assisted sustainability platform built during NeoKarma Hackathon 2026 to raise carbon awareness among students.",
+              tools: "Next.js, Node.js, MongoDB, AI Integration",
+              features: [
+                "Developed an interactive platform focused on sustainability education",
+                "Applied AI concepts to improve user engagement and awareness",
+                "Collaborated in a multidisciplinary team during a hackathon environment",
+                "Contributed to product ideation, UX planning, development, and presentation",
+              ],
+              liveLink: "https://neo-karma.vercel.app/",
+              githubLink: "https://github.com/dipika-maharjan/NeoKarma.git",
+            },
+            {
+              title: "SignNepal",
+              image: signnepalImage,
+              description:
+                "A Nepali sign language interpreter that uses computer vision to support communication for the deaf community.",
+              tools: "Python, OpenCV, Computer Vision, Machine Learning",
+              features: [
+                "Developed a computer vision-based sign recognition system",
+                "Focused on improving accessibility through technology",
+                "Worked collaboratively on model development and solution design",
+                "Designed a technology solution addressing communication barriers",
+              ],
+              githubLink: "https://github.com/arunaguragain/Ctrl-freaks-.git",
+            },
+            {
+              title: "SaaS Blog Generator",
+              image: saasImage,
+              description:
+                "An AI-powered SaaS app that generates SEO-friendly blog content from user keywords with authentication and monetization features.",
+              tools:
+                "Next.js, TypeScript, Firebase Authentication, Firestore, OpenAI API, Stripe, Tailwind CSS",
+              features: [
+                "Integrated AI-powered content generation",
+                "Implemented user authentication and database management",
+                "Added subscription-based payment workflow using Stripe",
+                "Built responsive user interfaces using modern frontend practices",
+              ],
+              liveLink: "#",
+              githubLink:
+                "https://github.com/dipika-maharjan/saas-blog-generator.git",
+            },
+            {
+              title: "AskAI (AI Chat Assistant)",
+              image: askaiImage,
+              description:
+                "A conversational AI assistant built with modern language model APIs for chat-based responses.",
+              tools:
+                "React / Next.js, JavaScript / TypeScript, OpenAI API, Tailwind CSS",
+              features: [
+                "Integrated AI language model APIs for conversational responses",
+                "Designed a responsive chat-based interface",
+                "Implemented user interaction flows similar to modern AI assistants",
+                "Explored practical applications of generative AI technology",
+              ],
+              liveLink: "https://ask-ai-mauve.vercel.app/",
+              githubLink: "https://github.com/dipika-maharjan/AskAI.git",
+            },
+          ].map((project, index) => (
+            <motion.div
+              className="project-box"
+              key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ y: -6 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <div className="project-details">
+                <h4>{project.title}</h4>
+                <img src={project.image} alt={project.title} />
+                <p>{project.description}</p>
+                <br />
+                <p>
+                  <strong>Tools Used:</strong> {project.tools}
+                </p>
+                <ul className="project-features">
+                  {project.features.map((feature, idx) => (
+                    <li key={idx}>{feature}</li>
+                  ))}
+                </ul>
+                <div className="project-action-row">
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-icon-link"
+                    aria-label="Live Demo"
+                  >
+                    <FaEye />
+                  </a>
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-icon-link"
+                    aria-label="GitHub Repository"
+                  >
+                    <FaGithub />
+                  </a>
                 </div>
+              </div>
             </motion.div>
-        </motion.section>
-    );
+          ))}
+        </div>
+      </motion.div>
+    </motion.section>
+  );
 }

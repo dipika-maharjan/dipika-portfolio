@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import '../styles/Contact.css';
+import { useState } from "react";
+import "../styles/Contact.css";
 
 export default function Contact() {
   const [showPopup, setShowPopup] = useState(false);
@@ -27,13 +27,14 @@ export default function Contact() {
   };
 
   return (
-    <section id='contact' className="contact-container">
+    <section className="contact-container">
       <div className="contact-content">
         <div className="contact-info">
           <div className="contact-heading">
             <h3>Let's Connect</h3>
             <p>
-              I’m always open to new opportunities and collaborations about design and development.
+              I’m always open to new opportunities and collaborations about
+              design and development.
               <br />
               Drop me a message and I’ll get back to you soon!
             </p>
@@ -47,9 +48,9 @@ export default function Contact() {
               <i className="fa-solid fa-location-dot"></i>
               <span>Kirtipur, Kathmandu</span>
             </a>
-            <a href="tel:9766540931">
+            <a href="tel:+9779766540931">
               <i className="fa-solid fa-phone"></i>
-              <span>9766540931</span>
+              <span>+977 9766540931</span>
             </a>
           </div>
         </div>
@@ -57,21 +58,39 @@ export default function Contact() {
         <div className="contact-form">
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor='name'>Name</label>
-              <input type='text' id='name' name='name' placeholder='Your name' required />
+              <label htmlFor="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+              />
             </div>
 
             <div className="form-group">
-              <label htmlFor='email'>Email</label>
-              <input type='email' id='email' name='email' placeholder='Your email address' required />
+              <label htmlFor="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Your email address"
+                required
+              />
             </div>
 
             <div className="form-group">
-              <label htmlFor='message'>Message</label>
-              <input type='text' id='message' name='message' placeholder='Any messages...' required />
+              <label htmlFor="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Any messages..."
+                rows="5"
+                required
+              ></textarea>
             </div>
 
-            <button type='submit'>Send Message</button>
+            <button type="submit">Send Message</button>
           </form>
         </div>
       </div>

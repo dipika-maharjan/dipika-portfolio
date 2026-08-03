@@ -1,52 +1,95 @@
-import '../styles/About.css';
-import { motion, useAnimation } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { useEffect } from 'react';
+import "../styles/About.css";
+import AnimatedSection from "./AnimatedSection";
+import { FaGraduationCap } from "react-icons/fa";
+import { MdSchool } from "react-icons/md";
+import aboutImage from "../assets/images/about.png";
 
 export default function About() {
-    const controls = useAnimation();
-    const [ref, inView] = useInView({
-        threshold: 0.2, // Adjust sensitivity
-        triggerOnce: true,
-    });
+  return (
+    <>
+      <AnimatedSection
+        id="about"
+        className="about-container"
+        threshold={0.18}
+        delay={0.05}
+      >
+        <div className="about-image">
+          <img src={aboutImage} alt="about-image" />
+        </div>
+        <div className="about-me">
+          <h3>About Me</h3>
+          <h4 className="about-intro">
+            Driven by curiosity, grounded in purpose.
+          </h4>
+          <p>
+            I believe technology is more than writing code, it's about
+            understanding people, solving meaningful problems, and creating
+            solutions that make a lasting impact. Every project, challenge, and
+            experience is an opportunity to learn, grow, and become a better
+            version of myself.
+          </p>
+        </div>
+      </AnimatedSection>
 
-    useEffect(() => {
-        if (inView) {
-            controls.start({ opacity: 1, y: 0 });
-        }
-    }, [controls, inView]);
+      <AnimatedSection
+        id="education"
+        className="education-section"
+        threshold={0.18}
+        delay={0.08}
+      >
+        <div className="education-inner">
+          <h3>Education</h3>
+          <div className="education-timeline">
+            <div className="education-item">
+              <span className="education-icon">
+                <FaGraduationCap />
+              </span>
+              <div className="education-card">
+                <time>2023 - Present</time>
+                <h4>BSc (Hons) Computing</h4>
+                <p>Softwarica College of IT & E-Commerce</p>
+                <div className="education-meta">
+                  <span>Affiliated with Coventry University, UK</span>
+                </div>
 
-    return (
-        <motion.section
-            id='about'
-            className='about-container'
-            ref={ref}
-            initial={{ opacity: 0, y: 20 }}
-            animate={controls}
-            transition={{ duration: 0.8, delay: 0.2 }}
-        >
-            <div className="about-quote">
-                <p>“Where logic meets aesthetics — I craft every pixel with purpose <br />
-                    and every line of code with care to build experiences <br />
-                    that feel as effortless <br /> as they look.”</p>
+                <div className="education-meta">
+                  {/* <span>Academic focus: Front-end & UI/UX</span>
+                  <span>Current GPA: 3.8+</span> */}
+                </div>
+              </div>
             </div>
 
-            <div className='about-me'>
-                <h3>About Me</h3>
-                <p>
-                    Hi, I’m Dipika — an undergraduate student and aspiring front-end developer with a passion for UI/UX design.
-                    I believe great design should feel effortless.
-                </p>
-                <br />
-                <p>
-                    I come from a curious and detail-oriented mindset, always striving to create clean, responsive, and user-first interfaces.
-                    I focus on building real projects that combine functionality with beauty.
-                    I value simplicity, empathy, and good design that speaks without shouting.
-                </p>
-                <br />
-                <h4>My goals?</h4>
-                <p>To grow into a developer who not only writes clean code but also understands people behind the screen.</p>
+            <div className="education-item">
+              <span className="education-icon">
+                <MdSchool />
+              </span>
+              <div className="education-card">
+                <time>2020 - 2022</time>
+                <h4>Higher Secondary Education</h4>
+                <p>Kathmandu Bernhardt College</p>
+                <div className="education-meta">
+                  <span>Major: Science</span>
+                  <span>GPA: 3.25</span>
+                </div>
+              </div>
             </div>
-        </motion.section>
-    );
+
+            <div className="education-item">
+              <span className="education-icon">
+                <MdSchool />
+              </span>
+              <div className="education-card">
+                <time>2020</time>
+                <h4>Secondary Education Examination (SEE)</h4>
+                <p>Mangal Secondary School</p>
+                <div className="education-meta">
+                  <span>GPA: 3.65</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </AnimatedSection>
+    </>
+  );
 }

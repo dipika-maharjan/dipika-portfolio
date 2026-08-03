@@ -1,0 +1,133 @@
+.leadership-section {
+  width: 100%;
+  padding: 4rem 1rem 4rem;
+  background: rgba(243, 236, 242, 0.9);
+}
+
+.leadership-inner {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  display: grid;
+  gap: 1.6rem;
+}
+
+.leadership-heading h3 {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  color: var(--plum-dark);
+  margin: 0;
+  text-align: center;
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+
+.leadership-card {
+  background: #ffffff;
+  border: 1px solid rgba(122, 45, 107, 0.08);
+  border-radius: 22px;
+  padding: 1.8rem;
+  box-shadow: 0 20px 40px rgba(77, 46, 73, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.leadership-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(77, 46, 73, 0.08);
+  border-color: rgba(122, 45, 107, 0.18);
+}
+
+.leadership-card h4 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: var(--plum-dark);
+}
+
+.leadership-role {
+  margin: 0.3rem 0 0;
+  color: var(--plum-dark);
+  font-weight: 700;
+}
+
+.leadership-description {
+  margin: 0.9rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.leadership-list-title {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+  color: var(--plum-dark);
+}
+
+.leadership-list ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.leadership-list li {
+  margin-bottom: 0.65rem;
+}
+
+.leadership-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.leadership-icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(122, 45, 107, 0.14);
+  background: #ffffff;
+  color: var(--plum-dark);
+  box-shadow: 0 14px 30px rgba(122, 45, 107, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.leadership-icon-button:hover {
+  transform: translateY(-2px);
+  background: rgba(238, 220, 238, 0.95);
+  box-shadow: 0 18px 34px rgba(122, 45, 107, 0.12);
+}
+
+@media (max-width: 960px) {
+  .leadership-inner {
+    width: calc(100% - 2rem);
+  }
+
+  .leadership-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .leadership-section {
+    padding: 3.2rem 0.8rem 3rem;
+  }
+
+  .leadership-card {
+    padding: 1.4rem;
+  }
+
+  .leadership-icon-button {
+    width: 3rem;
+    height: 3rem;
+  }
+}

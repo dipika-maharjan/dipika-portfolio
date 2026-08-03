@@ -1,0 +1,228 @@
+.hackathons-section {
+  width: 100%;
+  padding: 4rem 1rem 4rem;
+  background: rgba(243, 236, 242, 0.85);
+}
+
+.hackathons-inner {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  display: grid;
+  gap: 1.8rem;
+}
+
+.hackathons-inner h3 {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  color: var(--plum-dark);
+  margin: 0 0 0.9rem;
+  text-align: center;
+}
+
+.hackathon-list {
+  /* stacked flow — each item alternates left / right of center */
+  display: block;
+  position: relative;
+  padding: 0 1rem;
+}
+
+.hackathon-list::before {
+  /* central dividing line */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(122,45,107,0.06), rgba(122,45,107,0.18));
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.hackathon-entry {
+  background: #ffffff;
+  border: 1px solid rgba(122, 45, 107, 0.08);
+  border-radius: 22px;
+  padding: 1.8rem;
+  box-shadow: 0 20px 40px rgba(77, 46, 73, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hackathon-entry {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hackathon-entry:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(77, 46, 73, 0.08);
+}
+
+.hackathon-entry {
+  position: relative;
+  padding: 1.8rem;
+  width: calc(50% - 48px);
+  margin: 1.6rem 0;
+}
+
+.hackathon-entry::after {
+  /* connector dot pointing to center line */
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--plum-dark);
+  box-shadow: 0 6px 18px rgba(122,45,107,0.14);
+  z-index: 3;
+}
+
+/* left column dots (odd items) placed to the right edge of card */
+
+.hackathon-entry:nth-child(odd) {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* right column (even) cards aligned to right */
+.hackathon-entry:nth-child(even) {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* dot positions pointing toward center */
+.hackathon-entry:nth-child(odd)::after {
+  right: -26px;
+}
+.hackathon-entry:nth-child(even)::after {
+  left: -26px;
+}
+
+/* small horizontal connector between card and central line */
+.hackathon-entry::before {
+  content: "";
+  position: absolute;
+  top: 1.675rem; /* align with dot center */
+  height: 2px;
+  width: 26px;
+  background: rgba(122,45,107,0.12);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.hackathon-entry:nth-child(odd)::before {
+  right: -26px;
+}
+
+.hackathon-entry:nth-child(even)::before {
+  left: -26px;
+}
+
+/* subtle milestone hover effect */
+.hackathon-entry:hover::after {
+  transform: scale(1.18);
+  box-shadow: 0 10px 30px rgba(122,45,107,0.18);
+}
+
+/* ensure cards don't overlap the center line */
+.hackathon-entry {
+  z-index: 4;
+}
+
+.hackathon-entry h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  color: var(--plum-dark);
+}
+
+.hackathon-meta {
+  margin: 0;
+  color: var(--plum-dark);
+  font-size: 0.96rem;
+}
+
+.hackathon-result {
+  margin: 0.6rem 0 0;
+  font-weight: 700;
+  color: var(--plum-dark);
+}
+
+.hackathon-description {
+  margin: 0.8rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.hackathon-tech {
+  margin: 0.7rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.hackathon-label {
+  font-weight: 700;
+  color: var(--plum-dark);
+}
+
+.hackathon-links {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.hackathon-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(122, 45, 107, 0.14);
+  background: #ffffff;
+  color: var(--plum-dark);
+  box-shadow: 0 10px 24px rgba(122, 45, 107, 0.08);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.hackathon-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.hackathon-icon:hover {
+  transform: translateY(-2px);
+  background: rgba(238, 220, 238, 0.92);
+  box-shadow: 0 12px 26px rgba(122, 45, 107, 0.12);
+}
+
+@media (max-width: 960px) {
+  .hackathon-list {
+    padding: 0;
+  }
+  .hackathon-list::before {
+    display: none;
+  }
+  .hackathon-entry {
+    width: 100%;
+    margin: 1rem 0;
+  }
+  .hackathon-entry::after,
+  .hackathon-entry::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hackathon-entry {
+    padding: 1.4rem;
+  }
+
+  .hackathon-links {
+    gap: 0.6rem;
+  }
+}
