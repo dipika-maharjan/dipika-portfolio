@@ -9,6 +9,32 @@ export default function Experience() {
         <div className="experience-card">
           <div className="experience-header">
             <div>
+              <p className="experience-role">Software Developer</p>
+              <p className="experience-company">GoDokan Pvt. Ltd.</p>
+            </div>
+            <span className="experience-date">
+              Kathmandu, Nepal | Aug 2026 - Present
+            </span>
+          </div>
+          <ul>
+            <li>
+              Developing and maintaining software solutions for a growing B2B
+              platform.
+            </li>
+            <li>
+              Collaborating with the team to translate business requirements
+              into practical technical solutions.
+            </li>
+            <li>
+              Working in a fast-paced environment involving both product and
+              technical problem-solving.
+            </li>
+          </ul>
+        </div>
+
+        <div className="experience-card">
+          <div className="experience-header">
+            <div>
               <p className="experience-role">
                 Full Stack Web Development Internship (Virtual)
               </p>

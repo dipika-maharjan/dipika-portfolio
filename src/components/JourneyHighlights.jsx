@@ -4,7 +4,6 @@ import youthclub from "../assets/images/youthclub.png";
 import youthclubSession from "../assets/images/youthclub-session.png";
 import robowar from "../assets/images/robowar.png";
 import codefest1 from "../assets/images/codefest.png";
-import codefest2 from "../assets/images/codefest2.png";
 import hackathon1 from "../assets/images/hackathon1.png";
 import hackathon2 from "../assets/images/hackathon2.png";
 import hackathon3 from "../assets/images/hackathon3.png";
@@ -30,10 +29,6 @@ const slides = [
   {
     title: "Codefest 1",
     src: codefest1,
-  },
-  {
-    title: "Codefest 2",
-    src: codefest2,
   },
   {
     title: "Hackathon 1",
@@ -102,7 +97,14 @@ export default function JourneyHighlights() {
             ‹
           </button>
           <div className="journey-slide">
-            <img src={slides[currentIndex].src} alt="Journey highlight" />
+            <img
+              src={slides[currentIndex].src}
+              alt={slides[currentIndex].title}
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = codefest1;
+              }}
+            />
           </div>
           <button className="journey-nav journey-next" onClick={nextSlide}>
             ›
