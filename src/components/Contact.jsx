@@ -48,10 +48,6 @@ export default function Contact() {
               <i className="fa-solid fa-location-dot"></i>
               <span>Kirtipur, Kathmandu</span>
             </a>
-            <a href="tel:+9779766540931">
-              <i className="fa-solid fa-phone"></i>
-              <span>+977 9766540931</span>
-            </a>
           </div>
         </div>
 
