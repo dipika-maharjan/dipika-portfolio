@@ -67,6 +67,11 @@ export default function Navbar() {
             </a>
           </li>
           <li>
+            <a href="#blog" onClick={() => setIsOpen(false)}>
+              Blog
+            </a>
+          </li>
+          <li>
             <a href="#certifications" onClick={() => setIsOpen(false)}>
               Certifications
             </a>

@@ -1,5 +1,6 @@
 import About from "./components/About";
 import AnimatedSection from "./components/AnimatedSection";
+import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 import CursorGlitter from "./components/CursorGlitter";
 import Experience from "./components/Experience";
@@ -34,6 +35,9 @@ function App() {
       </AnimatedSection>
       <AnimatedSection id="leadership" className="leadership-wrapper">
         <Leadership />
+      </AnimatedSection>
+      <AnimatedSection id="blog" className="blog-wrapper">
+        <Blog />
       </AnimatedSection>
       <AnimatedSection id="certifications" className="certifications-wrapper">
         <Certifications />
